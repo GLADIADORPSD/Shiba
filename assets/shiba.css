@@ -53,12 +53,10 @@
 .nav.nav-compact{overflow:visible;gap:clamp(8px,3vw,28px);align-items:center}
 .nav-compact a{display:inline-flex;align-items:center;min-height:44px;color:#d6d1e2}
 .nav-compact a[aria-current="page"]{color:var(--purple);text-decoration:underline;text-underline-offset:.25em}
-.home-intro{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:clamp(26px,5vw,58px) 0 clamp(22px,4vw,42px)}
-.home-intro h1,.archive-intro h1{font:400 clamp(2.4rem,7vw,5rem)/1.02 Georgia,serif;letter-spacing:-.045em;margin:8px 0 10px}
-.home-intro p,.archive-intro>p:not(.eyebrow){color:var(--muted);max-width:56ch}
-.home-album-link,.archive-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--purple);text-underline-offset:.25em}
-.home-album-link{flex-shrink:0}
-.home-album-link:hover,.archive-back:hover{text-decoration:underline}
+.archive-intro h1{font:400 clamp(2.4rem,7vw,5rem)/1.02 Georgia,serif;letter-spacing:-.045em;margin:8px 0 10px}
+.archive-intro>p:not(.eyebrow){color:var(--muted);max-width:56ch}
+.archive-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--purple);text-underline-offset:.25em}
+.archive-back:hover{text-decoration:underline}
 #arvore{padding-top:clamp(24px,4.5vw,52px)}
 .home-history{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,5vw,58px);align-items:center}
 .home-history>img{display:block;width:100%;max-height:320px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
@@ -67,5 +65,60 @@
 .archive-intro{padding:30px 0 clamp(28px,6vw,64px)}
 .archive-intro .eyebrow{margin-top:12px}
 .archive-intro .cta{margin-top:20px}
-@media(max-width:590px){.home-history{grid-template-columns:1fr}.home-history>img{grid-row:2;max-height:240px}.home-intro{align-items:start}.home-album-link{align-self:end;font-size:.8rem;padding-bottom:0}.home-intro p{line-height:1.45}}
-@media(max-width:365px){.top .shell{gap:7px}.nav.nav-compact{gap:8px}.nav-compact a{font-size:.73rem}.home-intro{display:block}.home-album-link{display:none}}
+@media(max-width:590px){.home-history{grid-template-columns:1fr}.home-history>img{grid-row:2;max-height:240px}}
+@media(max-width:365px){.top .shell{gap:7px}.nav.nav-compact{gap:8px}.nav-compact a{font-size:.73rem}}
+
+/* Editorial opening: the family photograph is the artwork, not decoration. */
+.shiba-cover{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;min-height:clamp(390px,43vw,510px);margin:0 -28px;background:#14121e}
+.shiba-cover-image,.shiba-cover::after{position:absolute;inset:0;width:100%;height:100%}
+.shiba-cover-image{z-index:-2;object-fit:cover;object-position:center 38%}
+.shiba-cover::after{content:"";z-index:-1;background:linear-gradient(90deg,#0b0a12 0%,#0b0a12ee 25%,#0b0a1240 57%,transparent 83%),linear-gradient(0deg,#0b0a12ab,transparent 35%)}
+.shiba-cover-copy{padding:clamp(26px,6vw,76px);max-width:650px}
+.shiba-cover h1{font:400 clamp(2.65rem,8vw,6rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:12px 0 14px}
+.cover-deck{max-width:34ch;color:#e4ddef;font-size:clamp(.94rem,2.4vw,1.13rem);line-height:1.4}
+.cover-action{display:inline-flex;align-items:center;gap:12px;padding:9px 14px;margin-top:22px;min-height:44px;border:1px solid #b894de;border-radius:6px;color:#f2eafd;background:#181226b8;font-size:.88rem}
+.cover-action:hover{background:#2b1d42}
+.cover-caption{position:absolute;right:18px;bottom:14px;color:#e6dcef;letter-spacing:.055em;font-size:.65rem}
+.gene-branches{display:none}
+.archive-reading{position:sticky;top:69px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-left:2px solid var(--purple);background:#161222f7;color:var(--muted);font-size:.79rem;line-height:1.35}
+.archive-reading a{display:inline-flex;align-items:center;min-height:34px;color:var(--purple);white-space:nowrap}
+.archive-reading span{text-align:right}
+.archive-story .chapter{scroll-margin-top:68px}
+@media(max-width:800px){
+ .shiba-cover{min-height:clamp(360px,67vw,470px);margin:0 -28px}
+ .shiba-cover-image{object-position:center 29%}
+ .shiba-cover::after{background:linear-gradient(0deg,#0b0a12 3%,#0b0a12e6 26%,#0b0a1252 56%,transparent 84%)}
+ .shiba-cover-copy{padding:30px 28px}
+ .cover-caption{display:none}
+ .branches-ready .gene-scroll,.branches-ready .gene-legend,.branches-ready .gene-scroll-hint{display:none}
+ .branches-ready .gene-branches{display:grid;gap:8px}
+ .genealogy.branches-ready{padding:10px}
+ .branch-detail{border:1px solid var(--line);border-left:2px solid #453856;border-radius:9px;background:#13101c;transition:border-color .18s ease}
+ .branch-detail[open]{border-left-color:var(--purple)}
+ .branch-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:12px;min-height:58px}
+ .branch-heading::-webkit-details-marker{display:none}
+ .branch-name strong,.branch-name small{display:block}
+ .branch-name small{font-size:.74rem;letter-spacing:0;text-transform:none}
+ .branch-indicator{color:var(--purple);font-size:1.12rem}.branch-indicator::before{content:"+"}.branch-detail[open] .branch-indicator::before{content:"−"}
+ .branch-body{display:grid;gap:10px;padding:2px 12px 12px}
+ .branch-row+.branch-row{border-inline-start:1px solid #755692;padding-inline-start:8px}
+ .branch-relation{font-size:.76rem;color:var(--muted);margin:0 0 6px}
+ .branch-portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .branch-portraits .member{min-height:0;height:100%;display:grid;justify-items:center;align-content:start;padding:10px 5px;line-height:1.25}
+ .branch-portraits :is(img,.avatar-placeholder){width:52px;height:52px;margin:0 0 6px}
+ .branch-portraits .member strong{font-size:.93rem;overflow-wrap:anywhere}
+ .branch-portraits .member small{font-size:.68rem;letter-spacing:0;text-transform:none;margin:4px 0}
+ .branch-portraits .member-link{font-size:.66rem}
+}
+@media(max-width:480px){
+ .shiba-cover{margin-inline:-18px}
+ .shiba-cover-copy{padding:26px 18px}
+ .archive-reading{top:56px}
+}
+@media(prefers-reduced-motion:no-preference){.cover-action{transition:background-color .18s ease,border-color .18s ease}}
+@media print{.shiba-cover{min-height:0;border:none;color:#000}.shiba-cover-image,.shiba-cover::after,.cover-action,.cover-caption,.archive-reading{display:none}.cover-deck{color:#333}.shiba-cover-copy{padding:12px 0}}
+
+@media(min-width:801px){
+ .shiba-cover-image{width:68%;left:auto;object-position:center 30%}
+ .shiba-cover::after{background:linear-gradient(90deg,#0b0a12 26%,#0b0a12ef 33%,#0b0a1233 58%,transparent 82%),linear-gradient(0deg,#0b0a1280,transparent 29%)}
+}

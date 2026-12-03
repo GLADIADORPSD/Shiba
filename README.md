@@ -7,3 +7,11 @@ Site estático em português, sem dependências, APIs ou banco de dados. Para pu
 ## Contribuições
 
 Biografias, vínculos e imagens autorizadas podem ser adicionados ao arquivo `index.html` e à pasta `assets/`. As hipóteses narrativas não representam fatos confirmados da história.
+
+## Decisões de interface
+
+- **Pessoas primeiro:** a abertura situa visitantes que não conhecem a família. A árvore, os conhecidos e as memórias vêm antes do texto longo, que tem página própria.
+- **Uma árvore, duas formas de explorar:** no desktop, o diagrama preserva a visão de conjunto. No celular, os mesmos retratos são organizados em ramos expansíveis, sem depender de rolagem lateral. A versão original permanece disponível se o JavaScript não rodar.
+- **Movimento a serviço da leitura:** a barra indica o progresso; a cronologia acompanha o capítulo em leitura. Os efeitos decorativos respeitam a preferência de movimento reduzido do navegador.
+
+Para revisar localmente, sirva a raiz com `python -m http.server 8000` e abra `http://localhost:8000`. Confira navegação, leitura e biografias tanto em uma tela estreita quanto no desktop.
