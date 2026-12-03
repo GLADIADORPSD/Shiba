@@ -147,3 +147,61 @@ body.site-with-pinned-nav{padding-top:var(--shiba-nav-size)}
 .site-with-pinned-nav .archive-reading{top:var(--shiba-nav-size)}
 @media(max-width:480px){:root{--shiba-nav-row:56px}}
 @media print{body.site-with-pinned-nav{padding-top:0}}
+
+/* The family map belongs to the page; only individual portraits have frames. */
+#arvore .tree.genealogy{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+@media(max-width:800px){
+ #arvore .gene-mobile{padding-block-start:4px}
+}
+
+/* Phase 3: an editorial collection, with the violet/blue Shiba palette. */
+:root{--archive-rule:#393048;--archive-index:#bba2d7;--archive-space:clamp(52px,8vw,96px)}
+main:not(.profile-main)>.section{padding-block:var(--archive-space);border-block-start-color:var(--archive-rule)}
+main>#arvore{padding-block-start:clamp(28px,4.8vw,58px)}
+:is(#arvore,#amigos,#album,#historia) .heading p{line-height:1.58}
+:is(#arvore,#amigos,#album,#historia) .heading .eyebrow{color:var(--archive-index)}
+#arvore .genealogy{max-width:100%;min-width:0}
+#arvore .tree-note{border-top:1px solid var(--archive-rule);padding:14px 0 0;margin-block-start:22px}
+#amigos .friend-cloud{justify-content:flex-start;min-height:0;padding:0;gap:18px}
+#amigos .friend-bubble{padding:9px 12px;min-width:0;flex-direction:row;gap:13px;text-align:left;border-radius:8px}
+#amigos .friend-bubble img{width:54px;height:54px;box-shadow:none}
+#amigos .friend-bubble .friend-name{opacity:1;transform:none;font-size:1.15rem}
+#amigos .friend-bubble:is(:hover,:focus-visible) img{animation:none;border-color:var(--purple);box-shadow:0 0 14px #9e79c542}
+.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px;counter-reset:archive-print}
+.gallery .photo{display:flex;flex-direction:column;min-width:0;align-self:start;background:none;border:0;border-bottom:1px solid var(--archive-rule);border-radius:0;padding:0 0 9px;counter-increment:archive-print}
+.gallery .photo:first-child{grid-column:span 2;grid-row:span 2}
+.gallery .photo:last-child{grid-column:span 2}
+.gallery .photo img{width:100%;aspect-ratio:16/11;border-radius:9px;object-position:center 38%}
+.gallery .photo:first-child img{aspect-ratio:1;object-position:center}
+.gallery .photo:last-child img{aspect-ratio:2.75;object-position:center 50%}
+.gallery .photo span{display:block;padding:9px 2px 0;line-height:1.38}
+.gallery .photo span::before{content:counter(archive-print,decimal-leading-zero) " / ";font:500 .66rem/1 system-ui,sans-serif;letter-spacing:.08em;color:var(--archive-index)}
+.gallery .photo:hover img{transform:none}
+.gallery .photo:hover,.gallery .photo:focus-visible{border-bottom-color:var(--purple)}
+.gallery .photo small{letter-spacing:.035em;font-size:.69rem;text-transform:none}
+.lightbox #large{width:auto;height:auto;max-width:100%;max-height:70dvh;object-fit:contain}
+.lightbox .controls button{min-width:44px;min-height:44px;padding:6px}
+.archive-reading .archive-current{max-width:72%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.time[aria-current="location"]{border-color:#b58fdf;background:#21172f}
+@media (max-width:800px){
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+ .gallery .photo:first-child{grid-row:auto}
+ .gallery .photo:first-child img,.gallery .photo:last-child img{aspect-ratio:4/3}
+ .genealogy .map-net{overflow:visible}
+}
+@media (max-width:360px){
+ .lightbox .controls{gap:4px}
+ .lightbox .controls p{font-size:.72rem;line-height:1.25}
+}
+@media (prefers-reduced-motion:no-preference){
+ .gallery .photo{transition:border-color .18s ease}
+ .bio-dialog[open]{animation:shiba-bio-arrive .16s ease-out both}
+ @keyframes shiba-bio-arrive{from{opacity:.92;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media print{.gallery .photo,.time[aria-current="location"]{background:#fff;color:#000}}
+
+:root{--shiba-nav-offset:var(--shiba-nav-rendered,var(--shiba-nav-size));scroll-padding-top:calc(var(--shiba-nav-offset) + 16px)}
+body.site-with-pinned-nav{padding-top:var(--shiba-nav-offset)}
+.site-with-pinned-nav .archive-reading{top:var(--shiba-nav-offset)}
+.top .nav-compact{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+@media print{body.site-with-pinned-nav{padding-top:0}}

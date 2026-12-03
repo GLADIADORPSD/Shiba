@@ -15,3 +15,7 @@ Biografias, vínculos e imagens autorizadas podem ser adicionados ao arquivo `in
 - **Movimento a serviço da leitura:** a barra indica o progresso; a cronologia acompanha o capítulo em leitura e, na árvore vertical, o vínculo do retrato selecionado é realçado. Os efeitos decorativos respeitam a preferência de movimento reduzido do navegador.
 
 Para revisar localmente, sirva a raiz com `python -m http.server 8000` e abra `http://localhost:8000`. Confira navegação, leitura e biografias tanto em uma tela estreita quanto no desktop.
+
+## Estudo de caso
+
+[O antes e depois da Família Shiba](docs/case-familia-shiba.md) reúne as decisões de produto e design, capturas e testes reproduzíveis, além da medição local da abertura.
