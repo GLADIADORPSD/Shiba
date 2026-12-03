@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#0b0a12" name="theme-color"/><meta content="A história completa da família Shiba: origens, cronologia e legado." name="description"/><title>História da Família Shiba</title><link rel="stylesheet" href="assets/shiba.css?v=057"/></head>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#0b0a12" name="theme-color"/><meta content="A história completa da família Shiba: origens, cronologia e legado." name="description"/><title>História da Família Shiba</title><link rel="stylesheet" href="assets/shiba.css?v=059"/><script src="assets/viewport.js" defer></script></head>
 <body class="history-page site-with-pinned-nav"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="top"><div class="shell"><a class="brand" href="./" aria-label="Família Shiba, início"><i aria-hidden="true">♔</i> SHIBA</a><nav aria-label="Navegação principal" class="nav nav-compact"><a href="./#arvore">Árvore</a><a href="./#amigos">Conhecidos</a><a href="historia.html" aria-current="page">História</a></nav></div><div id="progress" aria-hidden="true"></div></header>
 <main class="shell" id="conteudo">
 <section class="archive-intro" id="inicio"><a class="archive-back" href="./">← Voltar ao início</a><p class="eyebrow">Arquivo familiar · GTA RP</p><h1>História da Família Shiba</h1><p>De Fury a Sakura, da oficina às novas gerações. Escolha um marco da cronologia ou siga a leitura desde o começo.</p><a class="cta" href="#timeline">Ver cronologia <span aria-hidden="true">↓</span></a></section>
@@ -13,6 +13,8 @@
 (()=> {
  const label=document.querySelector('.archive-current');
  const chapters=[...document.querySelectorAll('.archive-story .chapter')];
+ const landmarks=new Map([...document.querySelectorAll('.times a[href^="#"]')].map(link=>[link.hash,link]));
+ let marked;
  if(!label||!chapters.length)return;
  let queued=false;
  function update(){
@@ -20,6 +22,12 @@
    const active=chapters.reduce((result, chapter)=>chapter.getBoundingClientRect().top<=184?chapter:result,null);
    const title=active?.querySelector('h3')?.textContent??'História da família';
    if(label.textContent!==title)label.textContent=title;
+   const current=active?landmarks.get('#'+active.id):null;
+   if(marked!==current){
+      marked?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current','location');
+      marked=current;
+   }
  }
  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});
  addEventListener('resize',update);update();

@@ -1,0 +1,53 @@
+{
+  "condition": "Chromium, 390px, DPR 2, fourfold CPU slowdown, 1.6 Mbps down, 150ms latency, fresh context",
+  "before": [
+    {
+      "lcp": 2728,
+      "cls": 0,
+      "image": 395154,
+      "file": "photo-1.jpg"
+    },
+    {
+      "lcp": 2704,
+      "cls": 0,
+      "image": 395154,
+      "file": "photo-1.jpg"
+    },
+    {
+      "lcp": 2700,
+      "cls": 0,
+      "image": 395154,
+      "file": "photo-1.jpg"
+    }
+  ],
+  "after": [
+    {
+      "lcp": 1352,
+      "cls": 0,
+      "image": 120940,
+      "file": "shiba-capa-800.webp"
+    },
+    {
+      "lcp": 1372,
+      "cls": 0,
+      "image": 120940,
+      "file": "shiba-capa-800.webp"
+    },
+    {
+      "lcp": 1372,
+      "cls": 0,
+      "image": 120940,
+      "file": "shiba-capa-800.webp"
+    }
+  ],
+  "before_median": {
+    "lcp": 2704,
+    "cls": 0,
+    "image": 395154
+  },
+  "after_median": {
+    "lcp": 1372,
+    "cls": 0,
+    "image": 120940
+  }
+}
