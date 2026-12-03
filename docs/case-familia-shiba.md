@@ -31,6 +31,10 @@ A imagem principal passou de 395.154 para 120.940 bytes no cenário **390 px com
 
 Os testes de interface passaram em Chromium e WebKit em quatro larguras e verificam, árvore e parentesco, navegação, foco ao voltar das biografias e do álbum, barra fixa, movimento reduzido, texto ampliado e fallback sem JavaScript. O Safari/WebView em um iPhone real fica como última revisão humana antes da publicação.
 
+## Evolução posterior
+
+A versão 0.4 levou a navegação por retratos à página inicial, com passagem direta entre parentes e páginas próprias para História e Galeria. As capturas e medições acima descrevem a etapa 3 anterior; para repetir o ensaio com o mesmo código, use a revisão `5ee3d7c`.
+
 ## Reproduzir
 
 O site não precisa de build nem de bibliotecas de execução. Para os testes, use Python com Playwright:
