@@ -79,7 +79,6 @@
 .cover-action{display:inline-flex;align-items:center;gap:12px;padding:9px 14px;margin-top:22px;min-height:44px;border:1px solid #b894de;border-radius:6px;color:#f2eafd;background:#181226b8;font-size:.88rem}
 .cover-action:hover{background:#2b1d42}
 .cover-caption{position:absolute;right:18px;bottom:14px;color:#e6dcef;letter-spacing:.055em;font-size:.65rem}
-.gene-branches{display:none}
 .archive-reading{position:sticky;top:69px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-left:2px solid var(--purple);background:#161222f7;color:var(--muted);font-size:.79rem;line-height:1.35}
 .archive-reading a{display:inline-flex;align-items:center;min-height:34px;color:var(--purple);white-space:nowrap}
 .archive-reading span{text-align:right}
@@ -90,25 +89,7 @@
  .shiba-cover::after{background:linear-gradient(0deg,#0b0a12 3%,#0b0a12e6 26%,#0b0a1252 56%,transparent 84%)}
  .shiba-cover-copy{padding:30px 28px}
  .cover-caption{display:none}
- .branches-ready .gene-scroll,.branches-ready .gene-legend,.branches-ready .gene-scroll-hint{display:none}
- .branches-ready .gene-branches{display:grid;gap:8px}
- .genealogy.branches-ready{padding:10px}
- .branch-detail{border:1px solid var(--line);border-left:2px solid #453856;border-radius:9px;background:#13101c;transition:border-color .18s ease}
- .branch-detail[open]{border-left-color:var(--purple)}
- .branch-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:12px;min-height:58px}
- .branch-heading::-webkit-details-marker{display:none}
- .branch-name strong,.branch-name small{display:block}
- .branch-name small{font-size:.74rem;letter-spacing:0;text-transform:none}
- .branch-indicator{color:var(--purple);font-size:1.12rem}.branch-indicator::before{content:"+"}.branch-detail[open] .branch-indicator::before{content:"−"}
- .branch-body{display:grid;gap:10px;padding:2px 12px 12px}
- .branch-row+.branch-row{border-inline-start:1px solid #755692;padding-inline-start:8px}
- .branch-relation{font-size:.76rem;color:var(--muted);margin:0 0 6px}
- .branch-portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .branch-portraits .member{min-height:0;height:100%;display:grid;justify-items:center;align-content:start;padding:10px 5px;line-height:1.25}
- .branch-portraits :is(img,.avatar-placeholder){width:52px;height:52px;margin:0 0 6px}
- .branch-portraits .member strong{font-size:.93rem;overflow-wrap:anywhere}
- .branch-portraits .member small{font-size:.68rem;letter-spacing:0;text-transform:none;margin:4px 0}
- .branch-portraits .member-link{font-size:.66rem}
+
 }
 @media(max-width:480px){
  .shiba-cover{margin-inline:-18px}
@@ -121,4 +102,38 @@
 @media(min-width:801px){
  .shiba-cover-image{width:68%;left:auto;object-position:center 30%}
  .shiba-cover::after{background:linear-gradient(90deg,#0b0a12 26%,#0b0a12ef 33%,#0b0a1233 58%,transparent 82%),linear-gradient(0deg,#0b0a1280,transparent 29%)}
+}
+/* Connected portrait map: a single vertical scroll at phone widths. */
+.gene-mobile{display:none}
+@media(max-width:800px){
+ .connected-map-ready :is(.gene-scroll,.gene-legend,.gene-scroll-hint){display:none}
+ .genealogy.connected-map-ready{padding:8px 6px 12px}
+ .connected-map-ready .gene-mobile{position:relative;isolation:isolate;display:block;width:min(100%,540px);margin-inline:auto;padding:12px 8px 12px 27px}
+ .map-net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:none;stroke-linejoin:round;stroke-linecap:round}
+ .map-trunk,.map-branch{stroke:#9977bc;stroke-width:1.35;opacity:.75}
+ .map-partner{stroke:#78c6ff;stroke-width:1.4;stroke-dasharray:3 3}
+ .map-partner.is-selected{stroke:#bce7ff;stroke-width:2}
+ .map-highlight,.map-intro-trace{stroke:#dbb9ff;stroke-width:1.8;stroke-dasharray:1 1}
+ .map-intro-trace{opacity:0}
+ .map-root{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:6px 10px;margin-bottom:20px;border:1px solid #76548f;border-radius:8px;background:#241637;font:1.06rem Georgia,serif}
+ .map-crown{color:var(--purple)}
+ .map-siblings,.map-household{display:grid;min-width:0;gap:10px}
+ .map-siblings{gap:15px}
+ .map-pair,.map-child-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .map-desc{display:grid;align-content:start;gap:8px;padding-inline-start:10px;min-width:0}
+ .map-aiko-child{margin-inline-start:20px}
+ .map-child-grid{margin-top:4px}
+ .map-label{font:600 .72rem/1.25 system-ui,sans-serif;color:#d8b8ef;max-width:100%;margin:0;overflow-wrap:anywhere}
+ .gene-mobile .map-person{min-width:0;min-height:58px;width:100%;height:auto;padding:7px 8px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;text-align:left;line-height:1.2;background:#171222;border:1px solid #4e3a60;border-radius:8px}
+ .gene-mobile :is(.map-pair,.map-child-grid) .map-person{align-items:flex-start;flex-direction:column;gap:5px}
+ .map-person-copy{display:grid;flex:1;gap:2px;min-width:0;max-width:100%;text-align:left}
+ .gene-mobile .map-person.map-current{border-color:#c8a3fe;background:#241837}
+ .gene-mobile .map-person :is(img,.avatar-placeholder){flex:none;width:34px;height:34px;margin:0;object-fit:cover}
+ .gene-mobile .map-person .avatar-placeholder{font-size:.82rem}
+ .gene-mobile .map-person strong{font:1rem/1.14 Georgia,serif;margin:0;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+ .gene-mobile .map-person small{width:100%;font-size:.68rem;line-height:1.25;color:#bcb0ca;letter-spacing:0;text-transform:none;white-space:normal;margin:0;overflow-wrap:anywhere}
+ @media(prefers-reduced-motion:no-preference){
+  .gene-mobile .map-person{transition:background-color .16s ease,border-color .16s ease}
+  .map-partner{transition:stroke .16s ease}
+ }
 }

@@ -11,7 +11,7 @@ Biografias, vínculos e imagens autorizadas podem ser adicionados ao arquivo `in
 ## Decisões de interface
 
 - **Pessoas primeiro:** a abertura situa visitantes que não conhecem a família. A árvore, os conhecidos e as memórias vêm antes do texto longo, que tem página própria.
-- **Uma árvore, duas formas de explorar:** no desktop, o diagrama preserva a visão de conjunto. No celular, os mesmos retratos são organizados em ramos expansíveis, sem depender de rolagem lateral. A versão original permanece disponível se o JavaScript não rodar.
-- **Movimento a serviço da leitura:** a barra indica o progresso; a cronologia acompanha o capítulo em leitura. Os efeitos decorativos respeitam a preferência de movimento reduzido do navegador.
+- **Uma árvore, duas formas de explorar:** no desktop, o diagrama preserva a visão de conjunto. No celular, os mesmos retratos são organizados numa árvore vertical com linhas de parentesco, sem depender de rolagem lateral. A versão original permanece disponível se o JavaScript não rodar.
+- **Movimento a serviço da leitura:** a barra indica o progresso; a cronologia acompanha o capítulo em leitura e, na árvore vertical, o vínculo do retrato selecionado é realçado. Os efeitos decorativos respeitam a preferência de movimento reduzido do navegador.
 
 Para revisar localmente, sirva a raiz com `python -m http.server 8000` e abra `http://localhost:8000`. Confira navegação, leitura e biografias tanto em uma tela estreita quanto no desktop.
